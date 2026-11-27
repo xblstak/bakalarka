@@ -1,0 +1,87 @@
+\section{Genetický algoritmus}\label{sec:ga}
+
+Uvod do kapitoly potom doplnim
+
+\subsection{Princíp a~schéma genetického algoritmu}\label{sec:ga-schema}
+
+Genetický algoritmus pracuje s~populáciou jedincov, pričom každý z~nich predstavuje 
+zakódované kandidátne riešenie problému. Pri návrhu genetického algoritmu rozlišujeme dva priestory riešení. 
+Riešenia v~pôvodnom kontexte úlohy označujeme ako fenotypy a~ich zakódovanú podobu, 
+s~ktorou algoritmus priamo pracuje, ako genotypy, nazývané aj chromozómy. Celé hľadanie 
+riešenia prebieha v~priestore genotypov a~výsledné riešenie získame až dekódovaním 
+najlepšieho z~nich na fenotyp na konci behu algoritmu. Pozície v~genotype sa 
+nazývajú gény a~hodnoty na nich alely. Samotný spôsob zakódovania riešení do 
+genotypov označujeme ako reprezentáciu, ktorej sa venujeme 
+v~podkapitole~\ref{sec:reprezentacia}. Kvalitu jedincov hodnotí 
+fitness funkcia -- každému genotypu priradí určitú mieru kvality, 
+podľa ktorej možno jedincov navzájom porovnať a~určiť, ktorý z~nich je lepší. 
+Populácia je súbor takýchto genotypov, pričom ten istý genotyp 
+sa v~nej môže vyskytovať aj viackrát a~jej veľkosť zostáva počas 
+behu zvyčajne konštantná~\cite{Eiben2015Introduction}.
+
+Priebeh genetického algoritmu (obr.~\ref{fig:ga-schema}) zodpovedá všeobecnej schéme evolučného 
+algoritmu. Začína inicializáciou, pri ktorej sa prvá populácia 
+spravidla vytvorí z~náhodne vygenerovaných jedincov. Následne sa každý z~nich ohodnotí fitness 
+funkciou (podkapitola~\ref{sec:fitness}). Potom sa opakuje evolučný cyklus, kým sa nesplní podmienka ukončenia. 
+V~každej generácii (iterácii cyklu) sa najprv vyberú rodičia, z~ktorých vzniknú potomkovia. 
+Tento výber je väčšinou pravdepodobnostný (podkapitola~\ref{sec:selekcia}). 
+Kvalitnejší jedinci majú vyššiu šancu stať sa rodičmi, no malú šancu 
+dostávajú aj tí slabší. V~opačnom prípade by sa hľadanie riešenia sústredilo 
+iba na aktuálne najlepších jedincov a~populácia by mohla uviaznuť 
+v~lokálnom optime, teda v~riešení, ktoré je lepšie než jeho blízke okolie, no nemusí byť 
+najlepšie celkovo~\cite{Eiben2015Introduction}. 
+
+Na vybraných rodičov sa ďalej 
+aplikujú variačné operátory (podkapitola~\ref{sec:operatory}). 
+Kríženie (angl.~\emph{\foreignlanguage{english}{crossover}}) 
+skombinuje informácie z~dvoch rodičov do jedného či dvoch potomkov. 
+Mutácia potom náhodne pozmení výsledných potomkov, pričom vždy pôsobí 
+na jedného jedinca. Noví potomkovia sa ohodnotia a~napokon nasleduje 
+výber preživších, ktorý sa nazýva aj náhrada. Ten rozhodne o~tom, ktorí 
+jedinci prejdú do ďalšej generácie~\cite{Eiben2015Introduction}.
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{img/ga-schema.png}
+  \caption{Schéma genetického algoritmu (spracovaná podľa~\cite{Eiben2015Introduction})}
+  \label{fig:ga-schema}
+\end{figure}
+Beh algoritmu poháňajú dve hlavné sily:
+\begin{itemize}
+  \item variačné operátory, ktoré vytvárajú v~populácii potrebnú rozmanitosť a~umožňujú vznik nových riešení,
+  \item selekcia (výber), ktorá zvyšuje priemernú kvalitu jedincov.
+\end{itemize}
+Ich kombinácia vo všeobecnosti vedie k~postupnému zlepšovaniu hodnôt fitness. 
+Viaceré kroky sú pritom založené na náhode -- pri selekcii rozhoduje 
+o~výbere jedincov nielen ich kvalita, ale aj náhoda. Pri krížení sa náhodne 
+určuje, ktoré časti rodičov sa spoja, a~pri mutácii sa náhodne vyberá, 
+ktoré časti jedinca a~na aké hodnoty sa zmenia~\cite{Eiben2015Introduction}.
+
+Dôležitou súčasťou algoritmu je podmienka ukončenia. Ak poznáme optimálnu 
+hodnotu fitness, algoritmus možno zastaviť vtedy, keď ju najlepší jedinec 
+dosiahne, prípadne keď sa k~nej priblíži na stanovenú presnosť. Genetický 
+algoritmus však spravidla nezaručuje, že sa optimum vôbec nájde, preto treba 
+takúto podmienku doplniť o~ďalšiu, ktorá ho zastaví s~istotou. Najčastejšie sa na to využíva:
+\begin{itemize}
+  \item maximálny výpočtový čas,
+  \item maximálny počet ohodnotení fitness funkcie,
+  \item stav, keď sa hodnota fitness počas určitého počtu generácií zlepší menej, ako je stanovená hranica,
+  \item pokles rozmanitosti populácie pod zvolené minimum.
+\end{itemize}
+Algoritmus sa potom ukončí, keď je splnená ktorákoľvek z~uvedených podmienok~\cite{Eiben2015Introduction}.
+
+Jednotlivé varianty evolučných algoritmov sa líšia najmä technickými detailmi, 
+predovšetkým reprezentáciou kandidátnych riešení. Klasický, tzv.~jednoduchý genetický 
+algoritmus (angl.~\emph{\foreignlanguage{english}{simple genetic algorithm}}, SGA) využíva 
+binárnu reprezentáciu, jednobodové kríženie, mutáciu preklopením bitu, výber rodičov úmerný 
+hodnote fitness realizovaný ruletou a~generačnú náhradu, pri ktorej nová generácia úplne 
+nahradí starú. Časom sa však ukázali viaceré jeho nedostatky. Do genetických 
+algoritmov sa preto pridal napríklad elitizmus, teda automatické zachovanie aktuálne najlepšieho 
+jedinca v~populácii, namiesto výberu úmerného hodnote fitness sa najčastejšie používa turnajový výber 
+a~pribudli alternatívy ako uniformné kríženie či nebinárne reprezentácie~\cite{Eiben2015Introduction}. 
+Komponenty genetického algoritmu, ktoré využijeme v~našom riešení problému, 
+rozoberáme v~nasledujúcich podkapitolách.
+
+\subsection{Reprezentácia jedinca}\label{sec:reprezentacia}
+\subsection{Variačné operátory}\label{sec:operatory}
+\subsection{Výber rodičov a~náhrada populácie}\label{sec:selekcia}
+\subsection{Fitness funkcia, penalizácia a~parametre}\label{sec:fitness}

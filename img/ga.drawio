@@ -1,0 +1,80 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="schema-ga" name="Schéma GA">
+    <mxGraphModel dx="1030" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="730" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="vstup" value="VSTUP" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fontSize=23;fontStyle=1;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="50" y="28" width="130" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="init" value="Inicializácia&lt;br&gt;populácie" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fontSize=22;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="30" y="130" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eval0" value="Ohodnotenie&lt;br&gt;populácie" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fontSize=22;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="330" y="130" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="dec" value="Splnená&lt;br&gt;podmienka&lt;br&gt;ukončenia?" style="rhombus;whiteSpace=wrap;html=1;fontSize=19;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="300" y="270" width="230" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="selpar" value="Výber&lt;br&gt;rodičov" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fontSize=22;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="595" y="310" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cross" value="Kríženie" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fontSize=22;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="815" y="475" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="mut" value="Mutácia" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fontSize=22;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="695" y="630" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="eval1" value="Ohodnotenie&lt;br&gt;potomkov" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fontSize=22;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="480" y="630" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="surv" value="Výber&lt;br&gt;preživších" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fontSize=22;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="330" y="475" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="result" value="Vrátenie&lt;br&gt;najlepšieho&lt;br&gt;jedinca" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fontSize=22;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="30" y="300" width="170" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="vystup" value="VÝSTUP" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fontSize=23;fontStyle=1;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="50" y="453" width="130" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=12;strokeColor=#000000;strokeWidth=1.5;fontSize=19;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="vstup" target="init">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=12;strokeColor=#000000;strokeWidth=1.5;fontSize=19;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="init" target="eval0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=12;strokeColor=#000000;strokeWidth=1.5;fontSize=19;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="eval0" target="dec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="nie" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=12;strokeColor=#000000;strokeWidth=1.5;fontSize=19;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dec" target="selpar">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=12;strokeColor=#000000;strokeWidth=1.5;fontSize=19;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="selpar" target="cross">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=12;strokeColor=#000000;strokeWidth=1.5;fontSize=19;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cross" target="mut">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=12;strokeColor=#000000;strokeWidth=1.5;fontSize=19;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="mut" target="eval1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=12;strokeColor=#000000;strokeWidth=1.5;fontSize=19;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="eval1" target="surv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=12;strokeColor=#000000;strokeWidth=1.5;fontSize=19;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="surv" target="dec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="áno" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=12;strokeColor=#000000;strokeWidth=1.5;fontSize=19;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dec" target="result">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=12;strokeColor=#000000;strokeWidth=1.5;fontSize=19;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="result" target="vystup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

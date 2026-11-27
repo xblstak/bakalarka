@@ -1,0 +1,22 @@
+\section{Evolučné výpočty}\label{sec:ec}
+
+Evolučné výpočty (angl.~\emph{\foreignlanguage{english}{evolutionary computing}}) predstavujú oblasť informatiky, ktorá sa inšpiruje 
+procesom prirodzenej evolúcie~\cite{Eiben2015Introduction}. Kľúčovú úlohu tu zohráva prirodzený výber. 
+Keďže prostredie dokáže uživiť len obmedzený počet jedincov a~jedinci majú základný inštinkt rozmnožovať sa, dochádza medzi 
+nimi k~výberu, ktorý uprednostňuje najlepšie prispôsobených jedincov danému prostrediu. Ani najlepší jedinec však nemá prežitie 
+zaručené, pretože do celého procesu výrazne zasahuje náhoda. Popri prirodzenom výbere je druhou hnacou silou evolúcie rozmanitosť vlastností jedincov v~populácii. 
+Prispievajú k~nej malé náhodné zmeny vlastností, tzv.~mutácie, ku ktorým dochádza pri rozmnožovaní. Takto vznikajú nové 
+kombinácie vlastností, ktoré prostredie znova hodnotí. Jedinci s~výhodnejšou kombináciou majú väčšiu šancu prežiť a~mať potomkov, na ktorých 
+sa môžu preniesť ich dedičné vlastnosti. Z~pohľadu genetiky možno každého jedinca opísať na dvoch úrovniach: fenotyp tvoria jeho pozorovateľné vlastnosti, 
+napríklad fyzické znaky a~správanie, a~genotyp predstavuje skrytú dedičnú informáciu, ktorá tieto vlastnosti kóduje. Kódovanie zabezpečujú gény, ktoré sú 
+funkčnými jednotkami dedičnosti, a~každá z~hodnôt, ktoré môže gén nadobúdať, 
+sa nazýva alela~\cite{Eiben2015Introduction}.
+
+Evolučné výpočty prenášajú princíp evolúcie na riešenie problémov postupným procesom vytvárania a~vyhodnocovania riešení. Úlohu populácie jedincov tu preberá súbor 
+kandidátnych riešení daného problému. V~prírode vyjadruje šancu jedinca prežiť a~rozmnožiť sa hodnota fitness, ktorú určuje prostredie. 
+Pri riešení problému jej zodpovedá kvalita kandidátneho riešenia, teda to, ako dobre rieši daný problém. Od kvality riešenia 
+závisí pravdepodobnosť, že sa toto riešenie zachová a~použije ako základ na vytváranie ďalších riešení. Riešený problém tak zohráva úlohu 
+prostredia, kandidátne riešenie úlohu jedinca a~kvalita riešenia úlohu hodnoty fitness. Algoritmy postavené na tomto princípe sa nazývajú 
+evolučné algoritmy (EA). Medzi ich klasické varianty patria genetické algoritmy, evolučné stratégie, evolučné programovanie a~genetické 
+programovanie. Najznámejším z~nich je genetický algoritmus (GA)~\cite{Eiben2015Introduction}, ktorému sa podrobne venujeme v~nasledujúcej 
+kapitole.
