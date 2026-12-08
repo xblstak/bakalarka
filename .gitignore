@@ -1,4 +1,4 @@
-# pomocné súbory LaTeXu
+# pomocné súbory LaTeXu a ine
 *.aux
 *.bbl
 *.bcf
@@ -23,3 +23,6 @@
 *.ist
 *-SAVE-ERROR
 .build/
+__pycache__/
+*.npy
+onemax.py
